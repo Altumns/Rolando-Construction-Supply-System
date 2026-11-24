@@ -45,8 +45,8 @@ const STATUS_BADGE_VARIANTS: Record<string, "default" | "secondary" | "destructi
   inactive: "secondary",
 };
 
-function SortIcon({ key, sortConfig }: { key: SortConfig["key"]; sortConfig: SortConfig }) {
-  if (sortConfig.key !== key) {
+function SortIcon({ columnKey, sortConfig }: { columnKey: SortConfig["key"]; sortConfig: SortConfig }) {
+  if (sortConfig.key !== columnKey) {
     return <ChevronsUpDown className="h-4 w-4 text-muted-foreground" />;
   }
   return sortConfig.direction === "asc" ? (
@@ -240,14 +240,14 @@ export function CustomerTable({
                 onClick={() => handleSort("name")}
               >
                 <div className="flex items-center gap-1">
-                  Name <SortIcon key="name" sortConfig={sortConfig} />
+                  Name <SortIcon columnKey="name" sortConfig={sortConfig} />
                 </div>
               </TableHead>
               <TableHead className="hidden md:table-cell cursor-pointer select-none"
                 onClick={() => handleSort("email")}
               >
                 <div className="flex items-center gap-1">
-                  Email <SortIcon key="email" sortConfig={sortConfig} />
+                  Email <SortIcon columnKey="email" sortConfig={sortConfig} />
                 </div>
               </TableHead>
               <TableHead
@@ -255,21 +255,21 @@ export function CustomerTable({
                 className="cursor-pointer select-none"
               >
                 <div className="flex items-center gap-1">
-                  Phone <SortIcon key="phone" sortConfig={sortConfig} />
+                  Phone <SortIcon columnKey="phone" sortConfig={sortConfig} />
                 </div>
               </TableHead>
               <TableHead className="hidden lg:table-cell cursor-pointer select-none"
                 onClick={() => handleSort("status")}
               >
                 <div className="flex items-center gap-1">
-                  Status <SortIcon key="status" sortConfig={sortConfig} />
+                  Status <SortIcon columnKey="status" sortConfig={sortConfig} />
                 </div>
               </TableHead>
               <TableHead className="hidden lg:table-cell text-right cursor-pointer select-none"
                 onClick={() => handleSort("totalOrders")}
               >
                 <div className="flex items-center justify-end gap-1">
-                  Orders <SortIcon key="totalOrders" sortConfig={sortConfig} />
+                  Orders <SortIcon columnKey="totalOrders" sortConfig={sortConfig} />
                 </div>
               </TableHead>
               {mode === "owner" && (
@@ -278,14 +278,14 @@ export function CustomerTable({
                     onClick={() => handleSort("totalSpent")}
                   >
                     <div className="flex items-center justify-end gap-1">
-                      Total Spent <SortIcon key="totalSpent" sortConfig={sortConfig} />
+                      Total Spent <SortIcon columnKey="totalSpent" sortConfig={sortConfig} />
                     </div>
                   </TableHead>
                   <TableHead className="hidden lg:table-cell cursor-pointer select-none"
                     onClick={() => handleSort("createdAt")}
                   >
                     <div className="flex items-center gap-1">
-                      Since <SortIcon key="createdAt" sortConfig={sortConfig} />
+                      Since <SortIcon columnKey="createdAt" sortConfig={sortConfig} />
                     </div>
                   </TableHead>
                 </>

@@ -3,7 +3,6 @@
 import { SupplierPaymentTable } from "@/components/owner/suppliers/SupplierPaymentTable";
 import { SupplierPaymentDialog } from "@/components/owner/suppliers/SupplierPaymentDialog";
 import { useState } from "react";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { useSearchParams } from "next/navigation";
 import type { SupplierPayment } from "@/types/entities";
 
@@ -22,7 +21,6 @@ export default function SupplierPaymentsPage() {
           <p className="text-muted-foreground">Record and track payments to suppliers</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 

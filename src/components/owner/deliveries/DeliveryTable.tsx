@@ -217,33 +217,47 @@ export function DeliveryTable({
           <TableHeader>
             <TableRow className="cursor-pointer">
               <TableHead className="w-8"></TableHead>
-              <TableHead onClick={() => handleSort("deliveryNumber")} className="flex items-center gap-1">
-                Delivery #
-                {sortConfig.key === "deliveryNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("deliveryNumber")}>
+                <div className="flex items-center gap-1">
+                  Delivery #
+                  {sortConfig.key === "deliveryNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("customerName")} className="flex items-center gap-1">
-                Customer
-                {sortConfig.key === "customerName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("customerName")}>
+                <div className="flex items-center gap-1">
+                  Customer
+                  {sortConfig.key === "customerName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("scheduledAt")} className="flex items-center justify-center gap-1">
-                Scheduled
-                {sortConfig.key === "scheduledAt" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("scheduledAt")} className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  Scheduled
+                  {sortConfig.key === "scheduledAt" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("status")} className="text-center flex items-center justify-center gap-1">
-                Status
-                {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("status")} className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  Status
+                  {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("truckPlateNumber")} className="flex items-center gap-1">
-                Truck
-                {sortConfig.key === "truckPlateNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("truckPlateNumber")}>
+                <div className="flex items-center gap-1">
+                  Truck
+                  {sortConfig.key === "truckPlateNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("driverName")} className="flex items-center gap-1">
-                Driver
-                {sortConfig.key === "driverName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("driverName")}>
+                <div className="flex items-center gap-1">
+                  Driver
+                  {sortConfig.key === "driverName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
               <TableHead className="text-center">Stops</TableHead>
               <TableHead className="text-right" onClick={() => handleSort("deliveryFee")}>
-                Fee
+                <div className="flex items-center justify-end gap-1">
+                  Fee
+                </div>
               </TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -262,17 +276,21 @@ export function DeliveryTable({
                 return (
                   <React.Fragment key={delivery.id}>
                     <TableRow>
-                      <TableCell className="font-medium">
+                      {/* Expand column - matches header's first empty column */}
+                      <TableCell className="w-8">
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => toggleRow(delivery.id)}
-                          className="h-6 w-6 p-0 mr-2"
+                          className="h-6 w-6 p-0"
                           aria-label={isExpanded ? "Collapse" : "Expand"}
                         >
                           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                         </Button>
-                        <span className="font-mono">{delivery.deliveryNumber}</span>
+                      </TableCell>
+                      {/* Delivery # column - separate from expand column */}
+                      <TableCell className="font-medium font-mono">
+                        {delivery.deliveryNumber}
                       </TableCell>
                       <TableCell>
                         <div>

@@ -431,11 +431,17 @@ export const useDeliveryStore = create<DeliveryState>()(
 
       // Trucks
       getTrucks: (filters) => {
+        const cacheKey = JSON.stringify(filters || {});
+        const cached = get()._filteredTrucksCache.get(cacheKey);
+        if (cached) return cached;
+
         let trucks = get().trucks;
         if (filters?.status) {
           trucks = trucks.filter((t) => t.status === filters.status);
         }
-        return trucks;
+        const result = trucks;
+        get()._filteredTrucksCache.set(cacheKey, result);
+        return result;
       },
 
       getTruck: (id) => get().trucks.find((t) => t.id === id),
@@ -477,11 +483,17 @@ export const useDeliveryStore = create<DeliveryState>()(
 
       // Drivers
       getDrivers: (filters) => {
+        const cacheKey = JSON.stringify(filters || {});
+        const cached = get()._filteredDriversCache.get(cacheKey);
+        if (cached) return cached;
+
         let drivers = get().drivers;
         if (filters?.status) {
           drivers = drivers.filter((d) => d.status === filters.status);
         }
-        return drivers;
+        const result = drivers;
+        get()._filteredDriversCache.set(cacheKey, result);
+        return result;
       },
 
       getDriver: (id) => get().drivers.find((d) => d.id === id),

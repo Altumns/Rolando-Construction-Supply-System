@@ -2,7 +2,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { Button } from "@/components/ui/button";
 import {
   DollarSign,
@@ -115,7 +114,6 @@ function DashboardContent() {
           <p className="text-muted-foreground">Overview of your business performance</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 

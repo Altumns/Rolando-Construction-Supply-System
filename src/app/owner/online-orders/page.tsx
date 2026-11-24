@@ -12,7 +12,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import {
   Package,
   Search,
@@ -188,7 +187,6 @@ function OrderDetailDialog({ order, open, onOpenChange, onApprove, onReject, onA
                 {getStatusIcon(order.status)}
                 {getStatusLabel(order.status)}
               </Badge>
-              <SimulatedBadge label="Prototype" size="sm" />
             </div>
           </DialogTitle>
         </DialogHeader>
@@ -688,7 +686,6 @@ function OwnerOnlineOrdersContent() {
           <p className="text-muted-foreground">Manage customer online orders and approvals</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 

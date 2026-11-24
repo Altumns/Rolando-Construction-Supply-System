@@ -3,7 +3,6 @@
 import { SupplierTable } from "@/components/owner/suppliers/SupplierTable";
 import { SupplierDialog } from "@/components/owner/suppliers/SupplierDialog";
 import { useState } from "react";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import type { Supplier } from "@/types/entities";
 
 export default function SuppliersPage() {
@@ -18,7 +17,6 @@ export default function SuppliersPage() {
           <p className="text-muted-foreground">Manage supplier information and contacts</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 

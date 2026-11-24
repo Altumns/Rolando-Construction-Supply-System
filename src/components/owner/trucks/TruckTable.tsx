@@ -185,33 +185,47 @@ export function TruckTable({
           <TableHeader>
             <TableRow className="cursor-pointer">
               <TableHead className="w-8"></TableHead>
-              <TableHead onClick={() => handleSort("name")} className="flex items-center gap-1">
-                Truck
-                {sortConfig.key === "name" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("name")}>
+                <div className="flex items-center gap-1">
+                  Truck
+                  {sortConfig.key === "name" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("plateNumber")} className="flex items-center gap-1">
-                Plate
-                {sortConfig.key === "plateNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("plateNumber")}>
+                <div className="flex items-center gap-1">
+                  Plate
+                  {sortConfig.key === "plateNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("model")} className="flex items-center gap-1">
-                Model
-                {sortConfig.key === "model" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("model")}>
+                <div className="flex items-center gap-1">
+                  Model
+                  {sortConfig.key === "model" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("capacity")} className="text-right flex items-center justify-end gap-1">
-                Capacity
-                {sortConfig.key === "capacity" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("capacity")} className="text-right">
+                <div className="flex items-center justify-end gap-1">
+                  Capacity
+                  {sortConfig.key === "capacity" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("status")} className="text-center flex items-center justify-center gap-1">
-                Status
-                {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("status")} className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  Status
+                  {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("driverName")} className="flex items-center gap-1">
-                Driver
-                {sortConfig.key === "driverName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("driverName")}>
+                <div className="flex items-center gap-1">
+                  Driver
+                  {sortConfig.key === "driverName" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("nextMaintenanceAt")} className="flex items-center gap-1">
-                Next Maintenance
-                {sortConfig.key === "nextMaintenanceAt" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("nextMaintenanceAt")}>
+                <div className="flex items-center gap-1">
+                  Next Maintenance
+                  {sortConfig.key === "nextMaintenanceAt" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -228,18 +242,20 @@ export function TruckTable({
                 return (
                   <React.Fragment key={truck.id}>
                     <TableRow>
-                      <TableCell className="font-medium">
+                      {/* Expand column - matches header's first empty column */}
+                      <TableCell className="w-8">
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => toggleRow(truck.id)}
-                          className="h-6 w-6 p-0 mr-2"
+                          className="h-6 w-6 p-0"
                           aria-label={isExpanded ? "Collapse" : "Expand"}
                         >
                           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                         </Button>
-                        <span>{truck.name}</span>
                       </TableCell>
+                      {/* Truck name column - separate from expand column */}
+                      <TableCell className="font-medium">{truck.name}</TableCell>
                       <TableCell className="font-mono">{truck.plateNumber}</TableCell>
                       <TableCell className="text-muted-foreground">{truck.model || "N/A"}</TableCell>
                       <TableCell className="text-right font-mono">{truck.capacity.toLocaleString()} kg</TableCell>

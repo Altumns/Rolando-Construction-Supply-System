@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -32,7 +32,8 @@ export function DriverDialog({
   onSuccess,
 }: DriverDialogProps) {
   const { toast } = useToast();
-  const trucks = useTrucks({ status: "available" });
+  const availableTrucksFilter = useMemo(() => ({ status: "available" as const }), []);
+  const trucks = useTrucks(availableTrucksFilter);
   const createDriver = useDeliveryStore((state) => state.createDriver);
   const updateDriver = useDeliveryStore((state) => state.updateDriver);
 

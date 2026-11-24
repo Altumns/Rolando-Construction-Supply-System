@@ -192,7 +192,7 @@ export function AssistantSidebar({ isMobileOpen = false, onMobileClose, collapse
               <NextImage
                 src="/images/Logo.png"
                 alt="Rolando Construction Supply"
-                width={80}
+                width={32}
                 height={32}
                 className="h-8 w-auto object-contain"
               />
@@ -243,7 +243,7 @@ export function AssistantSidebar({ isMobileOpen = false, onMobileClose, collapse
             <NextImage
               src="/images/Logo.png"
               alt="Rolando Construction Supply"
-              width={80}
+              width={32}
               height={32}
               className="h-8 w-auto object-contain"
             />

@@ -26,6 +26,7 @@ export function Calendar({
   fromDate,
   toDate,
 }: CalendarProps) {
+  const [mounted, setMounted] = React.useState(false);
   const [currentMonth, setCurrentMonth] = React.useState<Date>(() => {
     // Only run on client side to avoid SSR issues
     if (typeof window !== "undefined") {
@@ -39,6 +40,10 @@ export function Calendar({
   const [rangeEnd, setRangeEnd] = React.useState<Date | undefined>(
     mode === "range" && selected && typeof selected === "object" && "from" in selected ? selected.to : undefined
   );
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const isDisabled = (date: Date) => {
     if (fromDate && isBefore(date, startOfDay(fromDate))) return true;
@@ -114,6 +119,27 @@ export function Calendar({
     return new Date("2024-01-01");
   }, []);
   const monthName = format(currentMonth, "MMMM yyyy");
+
+  // Don't render anything during SSR to avoid hydration mismatches
+  if (!mounted) {
+    return (
+      <div className={cn("rounded-md border border-border bg-card p-3", className)} aria-hidden="true">
+        <div className="h-8 mb-3" />
+        <div className="grid grid-cols-7 gap-1 mb-1">
+          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day) => (
+            <div key={day} className="text-center text-xs font-medium text-muted-foreground py-1">
+              {day}
+            </div>
+          ))}
+        </div>
+        <div className="grid grid-cols-7 gap-1" role="grid" aria-label="Calendar days" aria-hidden="true">
+          {[...Array(42)].map((_, i) => (
+            <div key={i} className="h-9 w-9" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={cn("rounded-md border border-border bg-card p-3", className)}>

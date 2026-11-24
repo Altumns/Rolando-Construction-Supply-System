@@ -61,13 +61,19 @@ export default function SalesHistoryPage() {
     [getUnifiedSalesHistory, filters.source, filters.status, startDate, endDate]
   );
 
+  // Memoize filters for useSalesSummary to ensure stable reference for useShallow comparison
+  const summaryFilters = React.useMemo(
+    () => ({
+      startDate: startDate || undefined,
+      endDate: endDate || undefined,
+      registerId: filters.registerId || undefined,
+      cashierId: filters.cashierId || undefined,
+    }),
+    [startDate, endDate, filters.registerId, filters.cashierId]
+  );
+
   // Get summary for summary cards using selector hook
-  const summary = useSalesSummary({
-    startDate: startDate || undefined,
-    endDate: endDate || undefined,
-    registerId: filters.registerId || undefined,
-    cashierId: filters.cashierId || undefined,
-  });
+  const summary = useSalesSummary(summaryFilters);
 
   const handleFiltersChange = (newFilters: {
     search?: string;

@@ -140,6 +140,7 @@ export function DriverTable({
                 <TableHead className="text-center">Status</TableHead>
                 <TableHead>Assigned Truck</TableHead>
                 <TableHead>Hire Date</TableHead>
+                <TableHead>License Expiry</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -152,6 +153,7 @@ export function DriverTable({
                   <TableCell className="font-mono"><div className="h-4 bg-muted rounded w-2/3" /></TableCell>
                   <TableCell className="text-center"><div className="h-5 bg-muted rounded w-1/2 mx-auto" /></TableCell>
                   <TableCell><div className="h-4 bg-muted rounded w-1/2" /></TableCell>
+                  <TableCell><div className="h-4 bg-muted rounded w-1/3" /></TableCell>
                   <TableCell><div className="h-4 bg-muted rounded w-1/3" /></TableCell>
                   <TableCell className="text-right"><div className="h-8 bg-muted rounded w-24 mx-auto" /></TableCell>
                 </TableRow>
@@ -185,29 +187,47 @@ export function DriverTable({
           <TableHeader>
             <TableRow className="cursor-pointer">
               <TableHead className="w-8"></TableHead>
-              <TableHead onClick={() => handleSort("name")} className="flex items-center gap-1">
-                Driver
-                {sortConfig.key === "name" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("name")}>
+                <div className="flex items-center gap-1">
+                  Driver
+                  {sortConfig.key === "name" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("phone")} className="flex items-center gap-1">
-                Phone
-                {sortConfig.key === "phone" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("phone")}>
+                <div className="flex items-center gap-1">
+                  Phone
+                  {sortConfig.key === "phone" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("licenseNumber")} className="flex items-center gap-1">
-                License
-                {sortConfig.key === "licenseNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("licenseNumber")}>
+                <div className="flex items-center gap-1">
+                  License
+                  {sortConfig.key === "licenseNumber" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("status")} className="text-center flex items-center justify-center gap-1">
-                Status
-                {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("status")} className="text-center">
+                <div className="flex items-center justify-center gap-1">
+                  Status
+                  {sortConfig.key === "status" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("assignedTruckPlate")} className="flex items-center gap-1">
-                Assigned Truck
-                {sortConfig.key === "assignedTruckPlate" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("assignedTruckPlate")}>
+                <div className="flex items-center gap-1">
+                  Assigned Truck
+                  {sortConfig.key === "assignedTruckPlate" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
-              <TableHead onClick={() => handleSort("hireDate")} className="flex items-center gap-1">
-                Hire Date
-                {sortConfig.key === "hireDate" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+              <TableHead onClick={() => handleSort("hireDate")}>
+                <div className="flex items-center gap-1">
+                  Hire Date
+                  {sortConfig.key === "hireDate" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
+              </TableHead>
+              <TableHead onClick={() => handleSort("licenseExpiry")}>
+                <div className="flex items-center gap-1">
+                  License Expiry
+                  {sortConfig.key === "licenseExpiry" && (sortConfig.direction === "asc" ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
+                </div>
               </TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -224,18 +244,20 @@ export function DriverTable({
                 return (
                   <React.Fragment key={driver.id}>
                     <TableRow>
-                      <TableCell className="font-medium">
+                      {/* Expand column - matches header's first empty column */}
+                      <TableCell className="w-8">
                         <Button
                           variant="ghost"
                           size="icon"
                           onClick={() => toggleRow(driver.id)}
-                          className="h-6 w-6 p-0 mr-2"
+                          className="h-6 w-6 p-0"
                           aria-label={isExpanded ? "Collapse" : "Expand"}
                         >
                           {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                         </Button>
-                        <span>{driver.name}</span>
                       </TableCell>
+                      {/* Driver name column - separate from expand column */}
+                      <TableCell className="font-medium">{driver.name}</TableCell>
                       <TableCell className="text-muted-foreground">{driver.phone}</TableCell>
                       <TableCell className="font-mono text-sm">{driver.licenseNumber}</TableCell>
                       <TableCell className="text-center">
@@ -252,6 +274,15 @@ export function DriverTable({
                         )}
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">{format(new Date(driver.hireDate), "MMM d, yyyy")}</TableCell>
+                      <TableCell className="text-sm text-muted-foreground">
+                        {format(new Date(driver.licenseExpiry), "MMM d, yyyy")}
+                        {new Date(driver.licenseExpiry) < new Date() && (
+                          <span className="ml-2 text-xs text-destructive">
+                            <AlertCircle className="w-3 h-3 inline mr-1" />
+                            EXPIRED
+                          </span>
+                        )}
+                      </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-1">
                           {canView && (
@@ -298,7 +329,7 @@ export function DriverTable({
                     {/* Expanded Details Row */}
                     {isExpanded && (
                       <TableRow>
-                        <TableCell colSpan={8} className="p-0">
+                        <TableCell colSpan={9} className="p-0">
                           <div className="bg-muted/50 border-t border-border p-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                               <div>
@@ -352,7 +383,7 @@ export function DriverTable({
               })
             ) : (
               <TableRow>
-                <TableCell colSpan={8} className="text-center py-12 text-muted-foreground">
+                <TableCell colSpan={9} className="text-center py-12 text-muted-foreground">
                   <div className="flex flex-col items-center gap-2">
                     <User className="w-12 h-12 opacity-50" />
                     <p>No drivers registered</p>

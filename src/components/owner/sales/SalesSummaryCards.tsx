@@ -50,7 +50,12 @@ function StatCard({ title, value, icon, trend, color = "#1E5F9E" }: StatCardProp
 }
 
 export function SalesSummaryCards() {
-  const summary = useSalesSummary({ startDate: DEFAULT_START_DATE, endDate: DEFAULT_END_DATE });
+  // Memoize filters for stable reference (useShallow comparison)
+  const filters = React.useMemo(
+    () => ({ startDate: DEFAULT_START_DATE, endDate: DEFAULT_END_DATE }),
+    []
+  );
+  const summary = useSalesSummary(filters);
 
   const stats = React.useMemo(() => [
     {

@@ -8,6 +8,7 @@ import {
   Category,
   ProductVariation,
   UnitOfMeasurement,
+  StockMovement,
 } from "@/types/entities";
 import { getActiveCategories, UNITS_OF_MEASUREMENT } from "@/lib/constants/categories";
 import { generateId } from "@/lib/utils";
@@ -332,6 +333,7 @@ interface ProductState {
   products: Product[];
   categories: Category[];
   units: UnitOfMeasurement[];
+  stockMovements: StockMovement[];
   isLoading: boolean;
   error: string | null;
   hydrated: boolean;
@@ -368,6 +370,11 @@ interface ProductState {
   // Import/Export
   exportProducts: () => string; // CSV/JSON string
   importProducts: (data: string, format: "csv" | "json") => { success: number; errors: string[] };
+
+  // Actions - Stock Movements
+  recordStockMovement: (movement: Omit<StockMovement, "id" | "createdAt" | "updatedAt">) => StockMovement;
+  getStockMovements: (filters?: { productId?: string; variationId?: string; type?: StockMovement["type"]; dateFrom?: string; dateTo?: string }) => StockMovement[];
+  getStockMovementsForProduct: (productId: string) => StockMovement[];
 }
 
 export const useProductStore = create<ProductState>()(
@@ -377,6 +384,7 @@ export const useProductStore = create<ProductState>()(
       products: INITIAL_PRODUCTS,
       categories: INITIAL_CATEGORIES,
       units: UNITS_OF_MEASUREMENT,
+      stockMovements: [],
       isLoading: false,
       error: null,
       hydrated: false,
@@ -605,6 +613,45 @@ export const useProductStore = create<ProductState>()(
           return { success: 0, errors: [e instanceof Error ? e.message : "Import failed"] };
         }
       },
+
+      // Stock Movement actions
+      recordStockMovement: (movementData) => {
+        const now = new Date().toISOString();
+        const newMovement: StockMovement = {
+          ...movementData,
+          id: generateId("mov"),
+          createdAt: now,
+          updatedAt: now,
+        };
+        set((state) => ({ stockMovements: [newMovement, ...state.stockMovements] }));
+        return newMovement;
+      },
+
+      getStockMovements: (filters) => {
+        let movements = get().stockMovements;
+        if (filters?.productId) {
+          movements = movements.filter((m) => m.productId === filters.productId);
+        }
+        if (filters?.variationId) {
+          movements = movements.filter((m) => m.variationId === filters.variationId);
+        }
+        if (filters?.type) {
+          movements = movements.filter((m) => m.type === filters.type);
+        }
+        if (filters?.dateFrom) {
+          movements = movements.filter((m) => m.createdAt >= filters.dateFrom!);
+        }
+        if (filters?.dateTo) {
+          movements = movements.filter((m) => m.createdAt <= filters.dateTo!);
+        }
+        return movements.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      },
+
+      getStockMovementsForProduct: (productId) => {
+        return get()
+          .stockMovements.filter((m) => m.productId === productId)
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      },
     }),
     {
       name: "rcs-product-storage",
@@ -612,6 +659,7 @@ export const useProductStore = create<ProductState>()(
       partialize: (state) => ({
         products: state.products,
         categories: state.categories,
+        stockMovements: state.stockMovements,
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
@@ -624,12 +672,16 @@ export const useProductStore = create<ProductState>()(
 
 // Selectors
 export const useProducts = (filters?: { search?: string; category?: string; inStockOnly?: boolean; lowStockOnly?: boolean }) =>
-  useProductStore((state) => state.getProducts(filters));
+  useProductStore(useShallow((state) => state.getProducts(filters)));
 export const useProduct = (id: string) => useProductStore((state) => state.getProduct(id));
 export const useCategories = () => useProductStore((state) => state.categories);
 export const useUnits = () => useProductStore((state) => state.units);
 export const useFeaturedProducts = (limit?: number) => useProductStore((state) => state.getFeaturedProducts(limit));
 export const useLowStockProducts = () => useProductStore(useShallow((state) => state.getLowStockProducts()));
+export const useStockMovements = (filters?: { productId?: string; variationId?: string; type?: StockMovement["type"]; dateFrom?: string; dateTo?: string }) =>
+  useProductStore(useShallow((state) => state.getStockMovements(filters)));
+export const useStockMovementsForProduct = (productId: string) =>
+  useProductStore(useShallow((state) => state.getStockMovementsForProduct(productId)));
 
 export const useProductStoreHydrated = () =>
   useProductStore(useShallow((state) => state.hydrated));

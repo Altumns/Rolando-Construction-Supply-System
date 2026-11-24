@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useCallback, useEffect, useMemo, Suspense } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import {
   Dialog,
   DialogContent,
@@ -23,14 +22,8 @@ import { toast } from "@/components/ui/use-toast";
 function TrucksPageContent() {
   const deliveryHydrated = useDeliveryStoreHydrated();
 
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    if (deliveryHydrated) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsHydrated(true);
-    }
-  }, [deliveryHydrated]);
+  // Compute hydrated state directly - no need for useEffect (matches drivers/deliveries pages)
+  const isHydrated = deliveryHydrated;
 
   const trucks = useTrucks(useMemo(() => ({}), []));
   const drivers = useDrivers(useMemo(() => ({}), []));
@@ -114,15 +107,11 @@ function TrucksPageContent() {
 
   if (!isHydrated) {
     return (
-      <Suspense fallback={
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-muted rounded w-1/4" />
-          <div className="h-10 bg-muted rounded w-1/3" />
-          <div className="h-64 bg-muted rounded" />
-        </div>
-      }>
-        <TrucksPageContent />
-      </Suspense>
+      <div className="animate-pulse space-y-6">
+        <div className="h-8 bg-muted rounded w-1/4" />
+        <div className="h-10 bg-muted rounded w-1/3" />
+        <div className="h-64 bg-muted rounded" />
+      </div>
     );
   }
 
@@ -135,7 +124,6 @@ function TrucksPageContent() {
           <p className="text-muted-foreground">Manage fleet trucks, assignments, and maintenance</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 
@@ -332,17 +320,6 @@ function TruckDetailDialog({
   );
 }
 
-// Wrapper with Suspense for hydration
 export default function TrucksPage() {
-  return (
-    <Suspense fallback={
-      <div className="animate-pulse space-y-6">
-        <div className="h-8 bg-muted rounded w-1/4" />
-        <div className="h-10 bg-muted rounded w-1/3" />
-        <div className="h-64 bg-muted rounded" />
-      </div>
-    }>
-      <TrucksPageContent />
-    </Suspense>
-  );
+  return <TrucksPageContent />;
 }

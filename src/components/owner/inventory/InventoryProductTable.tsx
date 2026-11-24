@@ -280,7 +280,7 @@ export function InventoryProductTable({
                     {/* Expanded Variation Rows */}
                     {isExpanded && product.variations.length > 1 && (
                       <TableRow>
-                        <TableCell colSpan={11} className="p-0">
+                        <TableCell colSpan={10} className="p-0">
                           <div className="bg-muted/50 border-t border-border">
                             <Table className="text-sm">
                               <TableHeader>
@@ -342,7 +342,7 @@ export function InventoryProductTable({
               })
             ) : (
               <TableRow>
-                <TableCell colSpan={11} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
                   No products found
                 </TableCell>
               </TableRow>

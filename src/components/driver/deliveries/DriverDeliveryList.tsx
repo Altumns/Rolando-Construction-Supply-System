@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Truck, MapPin, Calendar, CheckCircle, Loader2, Package, Filter, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useDeliveryStore, useDeliveryStoreHydrated } from "@/lib/store/useDeliveryStore";
+import { useDeliveries, useDeliveryStoreHydrated } from "@/lib/store/useDeliveryStore";
 import { Delivery, DeliveryStatus, DeliveryStopStatus } from "@/types/entities";
 import { format, isToday, isTomorrow, isPast } from "date-fns";
 import Link from "next/link";
@@ -66,12 +66,7 @@ export function DriverDeliveryList({ driverId }: DriverDeliveryListProps) {
   }, [deliveryHydrated]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  const deliveries = useDeliveryStore(
-    useMemo(
-      () => (state) => state.getDeliveries({ driverId }),
-      [driverId]
-    )
-  );
+  const deliveries = useDeliveries({ driverId });
 
   const [filters, setFilters] = useState<{
     status: DeliveryStatus | "all";

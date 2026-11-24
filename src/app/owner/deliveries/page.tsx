@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useCallback, Suspense } from "react";
+import { useState, useCallback } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { Truck, Plus, Package, Users } from "lucide-react";
 import { useDeliveries, useTrucks, useDrivers, useDeliveryStoreHydrated } from "@/lib/store/useDeliveryStore";
 import { DeliveryFilters } from "@/components/owner/deliveries/DeliveryFilters";
@@ -93,15 +92,11 @@ function DeliveriesPageContent() {
 
   if (!isHydrated) {
     return (
-      <Suspense fallback={
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-muted rounded w-1/4" />
-          <div className="h-10 bg-muted rounded w-1/3" />
-          <div className="h-64 bg-muted rounded" />
-        </div>
-      }>
-        <DeliveriesPageContent />
-      </Suspense>
+      <div className="animate-pulse space-y-6">
+        <div className="h-8 bg-muted rounded w-1/4" />
+        <div className="h-10 bg-muted rounded w-1/3" />
+        <div className="h-64 bg-muted rounded" />
+      </div>
     );
   }
 
@@ -114,7 +109,6 @@ function DeliveriesPageContent() {
           <p className="text-muted-foreground">Manage deliveries, trucks, and drivers</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 
@@ -364,17 +358,6 @@ function DriversTable({ drivers }: { drivers: Driver[] }) {
   );
 }
 
-// Wrapper with Suspense for hydration
 export default function DeliveriesPage() {
-  return (
-    <Suspense fallback={
-      <div className="animate-pulse space-y-6">
-        <div className="h-8 bg-muted rounded w-1/4" />
-        <div className="h-10 bg-muted rounded w-1/3" />
-        <div className="h-64 bg-muted rounded" />
-      </div>
-    }>
-      <DeliveriesPageContent />
-    </Suspense>
-  );
+  return <DeliveriesPageContent />;
 }

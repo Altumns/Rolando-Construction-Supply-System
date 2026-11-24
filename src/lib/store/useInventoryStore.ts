@@ -325,6 +325,18 @@ export const useInventoryStore = create<InventoryState>()(
         const newStock = data.newQuantity;
         const quantity = newStock - previousStock;
 
+        // Validation: resulting physical stock cannot be negative
+        if (newStock < 0) {
+          throw new Error(`Invalid adjustment: resulting stock would be negative (${newStock})`);
+        }
+
+        // Validation: resulting physical stock cannot be below reserved stock
+        if (newStock < variation.reservedStock) {
+          throw new Error(
+            `Invalid adjustment: resulting stock (${newStock}) cannot be below reserved stock (${variation.reservedStock})`
+          );
+        }
+
         // Update product stock
         const variations = product.variations.map((v) =>
           (data.variationId && v.id === data.variationId) || (!data.variationId && v.isDefault)

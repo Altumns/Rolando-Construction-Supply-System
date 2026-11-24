@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { useRouter } from "next/navigation";
 import { Plus, Play, X, Eye, ClipboardCheck, Package } from "lucide-react";
 import { useStockCountSessions } from "@/lib/store/useInventoryStore";
@@ -60,7 +59,6 @@ export default function StockCountingPage() {
           <p className="text-muted-foreground">Manage inventory count sessions and track discrepancies</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
           <Button onClick={() => setCreateDialogOpen(true)}>
             <Plus className="w-4 h-4 mr-2" />
             New Count Session

@@ -25,6 +25,27 @@ import {
   getOfflineOrderByIdempotencyKey as idbGetOfflineOrderByIdempotencyKey,
 } from "@/lib/data/indexeddb";
 
+// Module-level cache for getSalesSummary to return stable references
+// This prevents "getServerSnapshot should be cached" errors during SSR
+// Uses Map to support multiple filter combinations simultaneously
+type SalesSummaryFilters = {
+  startDate?: string;
+  endDate?: string;
+  registerId?: string;
+  cashierId?: string;
+};
+
+const _salesSummaryCache = new Map<string, { filters: SalesSummaryFilters; result: SalesSummary }>();
+
+function getCacheKey(filters: SalesSummaryFilters): string {
+  return JSON.stringify({
+    startDate: filters.startDate ?? "",
+    endDate: filters.endDate ?? "",
+    registerId: filters.registerId ?? "",
+    cashierId: filters.cashierId ?? "",
+  });
+}
+
 // POS Settings default values
 const DEFAULT_POS_SETTINGS: POSSettings = {
   defaultDiscountLimit: 10, // percentage
@@ -100,8 +121,6 @@ interface POSState {
   lastSyncAt: string | null;
   posSettings: POSSettings;
   hydrated: boolean;
-  // Cache for getSalesSummary to prevent infinite loops
-  _salesSummaryCache: { filters: { startDate?: string; endDate?: string; registerId?: string; cashierId?: string }; result: SalesSummary } | null;
 
   // Cart actions
   addToCart: (product: {
@@ -195,8 +214,6 @@ export const usePOSStore = create<POSState>()(
       lastSyncAt: null,
       posSettings: DEFAULT_POS_SETTINGS,
       hydrated: false,
-      // Cache for getSalesSummary to prevent infinite loops
-      _salesSummaryCache: null as { filters: { startDate?: string; endDate?: string; registerId?: string; cashierId?: string }; result: SalesSummary } | null,
 
       // Cart actions
       addToCart: (productData) => {
@@ -472,7 +489,9 @@ export const usePOSStore = create<POSState>()(
           // useCashRegisterStore.getState().recordSale(registerId, order);
 
           // Add to orders
-          set((state) => ({ orders: [order, ...state.orders], _salesSummaryCache: null }));
+          set((state) => ({ orders: [order, ...state.orders] }));
+          // Invalidate sales summary cache
+          _salesSummaryCache.clear();
 
           // Clear cart
           get().clearCart();
@@ -621,8 +640,9 @@ export const usePOSStore = create<POSState>()(
               offlineQueue: state.offlineQueue.map((item) =>
                 item.id === queueItem.id ? { ...item, status: "synced" } : item
               ),
-              _salesSummaryCache: null,
             }));
+            // Invalidate sales summary cache
+            _salesSummaryCache.clear();
             // Update IndexedDB - mark as synced
             await idbUpdateOfflineOrder(queueItem.id, { status: "synced" });
 
@@ -773,8 +793,9 @@ export const usePOSStore = create<POSState>()(
             offlineQueue: state.offlineQueue.map((item) =>
               item.id === queueItemId ? { ...item, status: "synced" } : item
             ),
-            _salesSummaryCache: null,
           }));
+          // Invalidate sales summary cache
+          _salesSummaryCache.clear();
           // Update IndexedDB - mark as synced
           await idbUpdateOfflineOrder(queueItemId, { status: "synced" });
 
@@ -819,22 +840,19 @@ export const usePOSStore = create<POSState>()(
 
       // Sales summary selectors (Phase 5)
       getSalesSummary: (filters) => {
-        const { orders, _salesSummaryCache } = get();
+        const { orders } = get();
         const startDate = filters?.startDate;
         const endDate = filters?.endDate;
         const registerId = filters?.registerId;
         const cashierId = filters?.cashierId;
 
-        // Create a cache key from filters
-        const cacheKey = { startDate, endDate, registerId, cashierId };
+        const filterObj = { startDate, endDate, registerId, cashierId };
+        const cacheKey = getCacheKey(filterObj);
 
-        // Return cached result if filters match
-        if (_salesSummaryCache &&
-            _salesSummaryCache.filters.startDate === cacheKey.startDate &&
-            _salesSummaryCache.filters.endDate === cacheKey.endDate &&
-            _salesSummaryCache.filters.registerId === cacheKey.registerId &&
-            _salesSummaryCache.filters.cashierId === cacheKey.cashierId) {
-          return _salesSummaryCache.result;
+        // Return cached result if filters match (stable reference for useShallow/SSR)
+        const cached = _salesSummaryCache.get(cacheKey);
+        if (cached) {
+          return cached.result;
         }
 
         // Filter eligible orders: completed, non-offline, within date range
@@ -916,8 +934,8 @@ export const usePOSStore = create<POSState>()(
           refundCount: 0, // Phase 8
         };
 
-        // Cache the result
-        set((_state) => ({ _salesSummaryCache: { filters: cacheKey, result } }));
+        // Cache the result (module-level Map, not Zustand state - avoids SSR issues)
+        _salesSummaryCache.set(cacheKey, { filters: filterObj, result });
 
         return result;
       },
@@ -1068,8 +1086,9 @@ export const usePOSStore = create<POSState>()(
               ? { ...order, customerId: newCustomerId, updatedAt: new Date().toISOString() }
               : order
           ),
-          _salesSummaryCache: null,
         }));
+        // Invalidate sales summary cache
+        _salesSummaryCache.clear();
       },
 
       // Idempotency check

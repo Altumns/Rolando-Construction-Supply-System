@@ -4,7 +4,6 @@ import { PurchaseOrderTable } from "@/components/owner/suppliers/PurchaseOrderTa
 import { PurchaseOrderDialog } from "@/components/owner/suppliers/PurchaseOrderDialog";
 import { ReceiveItemsDialog } from "@/components/owner/suppliers/ReceiveItemsDialog";
 import { useState } from "react";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { useSupplierStore } from "@/lib/store/useSupplierStore";
 import type { PurchaseOrder } from "@/types/entities";
 
@@ -29,7 +28,6 @@ export default function PurchaseOrdersPage() {
           <p className="text-muted-foreground">Create and manage purchase orders with suppliers</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 

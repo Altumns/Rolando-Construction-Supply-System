@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useCallback, useMemo, Suspense } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import {
   Dialog,
   DialogContent,
@@ -101,15 +100,11 @@ function DriversPageContent() {
 
   if (!isHydrated) {
     return (
-      <Suspense fallback={
-        <div className="animate-pulse space-y-6">
-          <div className="h-8 bg-muted rounded w-1/4" />
-          <div className="h-10 bg-muted rounded w-1/3" />
-          <div className="h-64 bg-muted rounded" />
-        </div>
-      }>
-        <DriversPageContent />
-      </Suspense>
+      <div className="animate-pulse space-y-6">
+        <div className="h-8 bg-muted rounded w-1/4" />
+        <div className="h-10 bg-muted rounded w-1/3" />
+        <div className="h-64 bg-muted rounded" />
+      </div>
     );
   }
 
@@ -122,7 +117,6 @@ function DriversPageContent() {
           <p className="text-muted-foreground">Manage drivers, licenses, assignments, and emergency contacts</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 
@@ -381,17 +375,6 @@ function DriverDetailDialog({
   );
 }
 
-// Wrapper with Suspense for hydration
 export default function DriversPage() {
-  return (
-    <Suspense fallback={
-      <div className="animate-pulse space-y-6">
-        <div className="h-8 bg-muted rounded w-1/4" />
-        <div className="h-10 bg-muted rounded w-1/3" />
-        <div className="h-64 bg-muted rounded" />
-      </div>
-    }>
-      <DriversPageContent />
-    </Suspense>
-  );
+  return <DriversPageContent />;
 }

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { useProducts, useCategories, useProductStoreHydrated, useProductStore } from "@/lib/store/useProductStore";
+import { useProducts, useCategories, useProductStoreHydrated } from "@/lib/store/useProductStore";
 import type { Product, ProductVariation } from "@/types/entities";
 import { useCartActions, useCartStoreHydrated } from "@/lib/store/useCartStore";
 import { useToast } from "@/components/ui/use-toast";
@@ -124,11 +124,13 @@ export default function ShopProducts() {
     return products;
   }, [allProducts, selectedCategory, debouncedSearch, sortBy]);
 
-  // Pre-compute stock summaries for all filtered products to avoid hooks in render functions
+  // Pre-compute stock summaries for all filtered products from already-fetched allProducts
   const stockSummaries = useMemo(() => {
     const summaries: Record<string, { physical: number; reserved: number; available: number; threshold: number }> = {};
+    // Create a map from allProducts for O(1) lookup
+    const productMap = new Map(allProducts.map(p => [p.id, p]));
     filteredProducts.forEach((product) => {
-      const productFromStore = useProductStore.getState().getProduct(product.id);
+      const productFromStore = productMap.get(product.id);
       if (productFromStore) {
         const totalStock = productFromStore.totalStock ?? productFromStore.variations.reduce((sum: number, v: ProductVariation) => sum + v.stock, 0);
         const totalReserved = productFromStore.totalReservedStock ?? productFromStore.variations.reduce((sum: number, v: ProductVariation) => sum + v.reservedStock, 0);
@@ -141,7 +143,7 @@ export default function ShopProducts() {
       }
     });
     return summaries;
-  }, [filteredProducts]);
+  }, [allProducts, filteredProducts]);
 
   const getAvailableStock = (product: Product) => {
     return stockSummaries[product.id]?.available ?? product.availableStock ?? 0;

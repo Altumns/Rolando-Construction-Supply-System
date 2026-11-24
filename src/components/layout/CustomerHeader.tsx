@@ -103,9 +103,9 @@ function CustomerHeaderContent() {
             <NextImage
               src="/images/Logo.png"
               alt="Rolando Construction Supply"
-              width={180}
+              width={40}
               height={40}
-              className="h-10 w-auto max-w-[180px] object-contain"
+              className="h-10 w-auto object-contain"
             />
           </Link>
 

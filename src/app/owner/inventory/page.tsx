@@ -4,7 +4,6 @@ import { useState, useCallback, Suspense } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { SimulatedBadge } from "@/components/ui/simulated-badge";
 import { Package, Plus, Warehouse, BarChart3, AlertTriangle } from "lucide-react";
 import { useProducts, useCategories } from "@/lib/store/useProductStore";
 import { useInventoryStore } from "@/lib/store/useInventoryStore";
@@ -121,7 +120,6 @@ function InventoryPageContent() {
           <p className="text-muted-foreground">Manage stock levels, movements, and alerts</p>
         </div>
         <div className="flex items-center gap-2">
-          <SimulatedBadge label="Prototype Data" />
         </div>
       </div>
 
