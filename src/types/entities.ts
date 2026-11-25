@@ -179,10 +179,32 @@ export interface StockMovement extends BaseEntity {
   newReservedStock?: number;
   reason: string;
   referenceId?: string; // PO ID, Order ID, etc.
+  referenceItemId?: string; // Specific item ID within the reference (e.g., stock-count item ID)
   referenceType?: "purchase-order" | "online-order" | "pos-order" | "adjustment" | "stock-count" | "transfer" | "return" | "damage" | "theft" | "correction";
   performedBy: string; // user id
   performedByName: string; // denormalized
   notes?: string;
+}
+
+export type AdjustmentJournalStatus = "pending" | "completed" | "failed" | "conflicted";
+
+export interface StockAdjustmentJournal extends BaseEntity {
+  adjustmentId: string; // stable idempotency key: ${sessionId}-${itemId}
+  productId: string;
+  variationId?: string;
+  sessionId: string;
+  itemId: string;
+  previousStock: number;       // Stock at time of journal creation (expected for recovery)
+  targetStock: number;         // Desired stock after adjustment
+  status: AdjustmentJournalStatus;
+  performedBy: string;
+  performedByName: string;
+  reason: string;
+  notes?: string;
+  error?: string;
+  conflictDetails?: string;    // For conflicted status: describes the conflict
+  recoveredAt?: string;        // When recovery was attempted
+  recoveryAttempts?: number;   // Number of recovery attempts
 }
 
 export interface StockCountSession extends BaseEntity {
@@ -196,6 +218,7 @@ export interface StockCountSession extends BaseEntity {
   totalItems: number;
   countedItems: number;
   discrepancies: number;
+  adjustmentsApplied: boolean;
   notes?: string;
 }
 
@@ -213,6 +236,9 @@ export interface StockCountItem {
   countedBy?: string;
   countedAt?: string;
   notes?: string;
+  adjustmentStatus?: "pending" | "applied" | "failed";
+  adjustmentError?: string;
+  adjustmentId?: string; // Stable idempotency key for this adjustment (sessionId-itemId)
 }
 
 export interface LowStockAlert {

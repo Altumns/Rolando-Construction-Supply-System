@@ -40,9 +40,22 @@ const DEFAULT_VARIATION: Omit<ProductVariation, "id" | "productId"> = {
 };
 
 export function ProductDialog({ open, onOpenChange, product, onSuccess }: ProductDialogProps) {
-  const { createProduct, updateProduct, categories, units } = useProductStore();
+  const { createProduct, updateProduct, categories, units, products } = useProductStore();
   const { toast } = useToast();
   const isEditing = !!product;
+
+  // Normalize SKU for comparison (trim + uppercase)
+  const normalizeSku = (sku: string) => sku.trim().toUpperCase();
+
+  // Check if SKU is duplicate (case-insensitive, trimmed)
+  const isSkuDuplicate = (sku: string, excludeProductId?: string): boolean => {
+    const normalized = normalizeSku(sku);
+    return products.some((p) => {
+      if (excludeProductId && p.id === excludeProductId) return false;
+      if (normalizeSku(p.sku) === normalized) return true;
+      return p.variations.some((v) => normalizeSku(v.sku) === normalized);
+    });
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -170,6 +183,9 @@ export function ProductDialog({ open, onOpenChange, product, onSuccess }: Produc
   const validateForm = () => {
     if (!formData.name.trim()) return "Product name is required";
     if (!formData.sku.trim()) return "SKU is required";
+    if (isSkuDuplicate(formData.sku, isEditing ? product?.id : undefined)) {
+      return "SKU already exists. Please use a unique SKU.";
+    }
     if (!formData.categoryId) return "Category is required";
     if (formData.basePrice < 0) return "Base price must be positive";
     if (formData.baseCost < 0) return "Base cost must be positive";
@@ -259,10 +275,10 @@ export function ProductDialog({ open, onOpenChange, product, onSuccess }: Produc
 
         <form onSubmit={handleSubmit}>
           <div className="grid grid-cols-[280px_1fr] gap-0 h-[calc(100%-80px)]">
-            {/* Sidebar Tabs */}
-            <div className="border-r border-border bg-muted/30 flex flex-col">
-              <Tabs value={activeTab} onValueChange={handleTabChange} orientation="vertical" className="flex-1 flex flex-col p-2">
-                <TabsList className="flex flex-col gap-1 w-full">
+            {/* Sidebar Tabs & Content */}
+            <Tabs value={activeTab} onValueChange={handleTabChange} orientation="vertical" className="h-full">
+              <div className="border-r border-border bg-muted/30 flex flex-col">
+                <TabsList className="flex-1 flex flex-col p-2">
                   <TabsTrigger value="general" className="data-[state=active]:bg-background data-[state=active]:shadow-sm justify-start">
                     General
                   </TabsTrigger>
@@ -276,13 +292,12 @@ export function ProductDialog({ open, onOpenChange, product, onSuccess }: Produc
                     Pricing & Stock
                   </TabsTrigger>
                 </TabsList>
-              </Tabs>
-            </div>
+              </div>
 
-            {/* Tab Content */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              {/* General Tab */}
-              <TabsContent value="general" className="space-y-4 animate-in fade-in">
+              {/* Tab Content */}
+              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                {/* General Tab */}
+                <TabsContent value="general" className="space-y-4 animate-in fade-in h-full">
                 <div className="space-y-4">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
@@ -303,7 +318,14 @@ export function ProductDialog({ open, onOpenChange, product, onSuccess }: Produc
                         onChange={(e) => handleInputChange("sku", e.target.value.toUpperCase())}
                         placeholder="e.g., CEM-PT1-40"
                         required
+                        aria-invalid={isSkuDuplicate(formData.sku, isEditing ? product?.id : undefined) && formData.sku.trim() !== ""}
+                        aria-describedby={isSkuDuplicate(formData.sku, isEditing ? product?.id : undefined) && formData.sku.trim() !== "" ? "sku-error" : undefined}
                       />
+                      {isSkuDuplicate(formData.sku, isEditing ? product?.id : undefined) && formData.sku.trim() !== "" && (
+                        <p id="sku-error" className="text-sm text-destructive" role="alert">
+                          SKU already exists. Please use a unique SKU.
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -690,7 +712,8 @@ export function ProductDialog({ open, onOpenChange, product, onSuccess }: Produc
                   </Card>
                 </div>
               </TabsContent>
-            </div>
+              </div>
+            </Tabs>
           </div>
 
           <DialogFooter className="border-t border-border p-4">

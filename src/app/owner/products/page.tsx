@@ -80,7 +80,7 @@ function OwnerProductsContent() {
           return false;
         }
       }
-      if (selectedCategory && product.categoryId !== selectedCategory) {
+      if (selectedCategory && selectedCategory !== "all" && product.categoryId !== selectedCategory) {
         return false;
       }
       if (stockStatusFilter !== "all") {

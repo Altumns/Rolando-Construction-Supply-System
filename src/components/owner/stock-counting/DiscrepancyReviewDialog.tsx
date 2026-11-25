@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -19,10 +19,11 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { useInventoryStore } from "@/lib/store/useInventoryStore";
 import { useAuthStore } from "@/lib/store/useAuthStore";
 import { cn } from "@/lib/utils";
-import { AlertTriangle, CheckCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle, AlertCircle } from "lucide-react";
 
 interface DiscrepancyReviewDialogProps {
   open: boolean;
@@ -44,10 +45,23 @@ export function DiscrepancyReviewDialog({
   const { currentUser } = useAuthStore();
   const getDiscrepancyReport = useInventoryStore((state) => state.getDiscrepancyReport);
   const applyCountAdjustments = useInventoryStore((state) => state.applyCountAdjustments);
+  const getStockCountSession = useInventoryStore((state) => state.getStockCountSession);
 
   const [confirmed, setConfirmed] = useState(false);
   const [isApplying, setIsApplying] = useState(false);
-  const [applyResult, setApplyResult] = useState<{ success: number; errors: string[] } | null>(null);
+  const [applyResult, setApplyResult] = useState<{ success: number; errors: string[]; results?: Array<{ itemId: string; productName: string; variationName: string; success: boolean; error?: string }> } | null>(null);
+  const [alreadyApplied, setAlreadyApplied] = useState(false);
+
+  // Check if adjustments already applied when dialog opens
+  useEffect(() => {
+    if (open) {
+      const session = getStockCountSession(sessionId);
+      setAlreadyApplied(session?.adjustmentsApplied || false);
+      setConfirmed(false);
+      setApplyResult(null);
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Intentional state reset when dialog opens
+  }, [open, sessionId, getStockCountSession]);
 
   const report = getDiscrepancyReport(sessionId);
   const discrepancyItems = report?.items.filter((i) => i.discrepancy !== 0) || [];
@@ -84,12 +98,82 @@ export function DiscrepancyReviewDialog({
         <DialogHeader>
           <DialogTitle>Review Discrepancies</DialogTitle>
           <DialogDescription>
-            Review all discrepancies before applying stock adjustments for &quot;{sessionName}&quot;
+            Review all discrepancies before applying stock adjustments for {sessionName}
           </DialogDescription>
         </DialogHeader>
 
-        {applyResult ? (
-          // Result View
+        {/* Already Applied View */}
+        {alreadyApplied && (
+          <div className="space-y-4">
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="flex items-center gap-2 text-blue-800">
+                <AlertCircle className="w-5 h-5" />
+                <div>
+                  <p className="font-medium">Adjustments Already Applied</p>
+                  <p className="text-sm">Stock adjustments for this session have already been applied to inventory.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Show read-only discrepancy table */}
+            {discrepancyItems.length > 0 ? (
+              <div className="rounded-lg border border-border overflow-hidden">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Product</TableHead>
+                      <TableHead>Variation</TableHead>
+                      <TableHead className="text-right">System Stock</TableHead>
+                      <TableHead className="text-right">Counted</TableHead>
+                      <TableHead className="text-right">Discrepancy</TableHead>
+                      <TableHead>Notes</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {discrepancyItems.map((item) => (
+                      <TableRow
+                        key={item.id}
+                        className={cn(
+                          item.discrepancy < 0 && "bg-red-50",
+                          item.discrepancy > 0 && "bg-yellow-50",
+                          item.discrepancy === 0 && "bg-green-50"
+                        )}
+                      >
+                        <TableCell className="font-medium">{item.productName}</TableCell>
+                        <TableCell className="text-muted-foreground">{item.variationName || "Default"}</TableCell>
+                        <TableCell className="text-right font-mono">{item.systemStock}</TableCell>
+                        <TableCell className="text-right font-mono">{item.countedStock}</TableCell>
+                        <TableCell className={cn("text-right font-mono font-medium",
+                          item.discrepancy < 0 && "text-destructive",
+                          item.discrepancy > 0 && "text-warning",
+                          item.discrepancy === 0 && "text-success"
+                        )}>
+                          {item.discrepancy > 0 ? "+" : ""}{item.discrepancy}
+                        </TableCell>
+                        <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">
+                          {item.notes || "-"}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            ) : (
+              <div className="text-center py-8 text-muted-foreground">
+                <CheckCircle className="w-12 h-12 mx-auto mb-4 text-success" />
+                <p className="font-medium">No discrepancies found!</p>
+                <p className="text-sm">All counted quantities match system stock.</p>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-2 pt-4 border-t">
+              <Button onClick={handleClose}>Close</Button>
+            </div>
+          </div>
+        )}
+
+        {/* Result View (after applying) */}
+        {applyResult && !alreadyApplied && (
           <div className="space-y-4">
             <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
               <div className="flex items-center gap-2 text-green-800">
@@ -115,12 +199,41 @@ export function DiscrepancyReviewDialog({
               </div>
             )}
 
+            {applyResult.results && (
+              <div className="rounded-lg border border-border overflow-hidden">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Product</TableHead>
+                      <TableHead>Variation</TableHead>
+                      <TableHead className="text-center">Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {applyResult.results.map((result) => (
+                      <TableRow key={result.itemId}>
+                        <TableCell className="font-medium">{result.productName}</TableCell>
+                        <TableCell className="text-muted-foreground">{result.variationName}</TableCell>
+                        <TableCell className="text-center">
+                          <Badge variant={result.success ? "success" : "destructive"}>
+                            {result.success ? "Applied" : "Failed"}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+
             <div className="flex justify-end gap-2 pt-4 border-t">
               <Button onClick={handleClose}>Close</Button>
             </div>
           </div>
-        ) : (
-          // Review View
+        )}
+
+        {/* Review View */}
+        {!applyResult && !alreadyApplied && (
           <div className="space-y-4">
             {/* Summary Cards */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
