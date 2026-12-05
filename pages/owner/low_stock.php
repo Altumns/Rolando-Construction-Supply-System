@@ -14,7 +14,7 @@ echo <<<'PAGE'
       <span aria-disabled="true" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 bg-surface-subtle text-on-surface-muted border border-border font-label text-label-lg rounded whitespace-nowrap"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>Purchase Orders · Preview</span>
     </div>
   </header>
-  <main class="p-8 max-w-7xl w-full flex flex-col gap-gutter-lg">
+  <main class="p-8 w-full flex flex-col gap-gutter-lg">
     <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-md overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead class="bg-surface-subtle border-b border-border"><tr>

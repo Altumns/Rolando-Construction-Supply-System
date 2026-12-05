@@ -27,7 +27,7 @@ echo <<<'PAGE'
     </header>
 
     <!-- Dashboard Body -->
-    <main class="p-8 flex flex-col gap-gutter-lg max-w-7xl w-full">
+    <main class="p-8 flex flex-col gap-gutter-lg w-full">
 
       <!-- Unified Store Summary Strip -->
       <section aria-label="Key Store Metrics" class="bg-surface border border-border rounded-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">

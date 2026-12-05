@@ -19,7 +19,7 @@ echo <<<'PAGE'
     </div>
   </header>
 
-  <main class="p-8 flex flex-col gap-gutter-lg max-w-7xl w-full">
+  <main class="p-8 flex flex-col gap-gutter-lg w-full">
     <section aria-label="Inventory Summary" class="bg-surface border border-border rounded-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
       <div class="p-5 flex flex-col gap-1"><span class="font-label text-label-md text-on-surface-muted">TOTAL ITEMS TRACKED</span><p class="font-headline text-headline-lg text-primary tabular-nums"><!-- RCS:STOCK_TOTAL --></p><span class="font-body text-body-md text-on-surface-muted">Across <!-- RCS:STOCK_CATEGORY_TOTAL --> active categories</span></div>
       <div class="p-5 flex flex-col gap-1"><span class="font-label text-label-md text-on-surface-muted">IN HEALTHY STOCK</span><p class="font-headline text-headline-lg text-on-success-container tabular-nums"><!-- RCS:STOCK_HEALTHY --></p><span class="font-body text-body-md text-on-surface-muted">Above reorder level</span></div>

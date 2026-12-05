@@ -13,9 +13,9 @@ echo <<<'PAGE'
       <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>Products
     </a>
   </header>
-  <main class="p-8 max-w-7xl w-full flex flex-col gap-gutter-lg">
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-lg items-start">
-      <section class="xl:col-span-1 bg-surface border border-border rounded-md p-6 flex flex-col gap-5">
+  <main class="p-8 w-full flex flex-col gap-gutter-lg">
+    <div class="category-page-grid gap-gutter-lg items-stretch">
+      <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-5 min-w-0">
         <div class="flex flex-col gap-1 pb-4 border-b border-border">
           <h2 class="font-headline text-headline-md text-on-surface"><!-- RCS:CATEGORY_FORM_TITLE --></h2>
           <p class="font-body text-body-md text-on-surface-muted">Categories with products are retained; deactivate them to hide them from new product forms.</p>
@@ -40,7 +40,7 @@ echo <<<'PAGE'
         </form>
       </section>
 
-      <section class="xl:col-span-2 flex flex-col gap-4">
+      <section class="flex flex-col gap-4 min-w-0 w-full">
         <form action="/owner/categories" method="get" data-filter-form class="bg-surface border border-border rounded-md p-4 flex flex-wrap items-center gap-3">
           <label class="relative flex items-center flex-1 min-w-[240px]">
             <span class="material-symbols-outlined text-title-lg text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
@@ -52,11 +52,11 @@ echo <<<'PAGE'
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-subtle border-b border-border">
               <tr>
-                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md">Category</th>
-                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md">Description</th>
-                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">Products</th>
-                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md">Status</th>
-                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md text-right">Actions</th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md w-48">Category</th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md min-w-0">Description</th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap w-28">Products</th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap w-32">Status</th>
+                <th scope="col" class="px-5 py-3.5 text-on-surface font-label text-label-md text-right whitespace-nowrap w-32">Actions</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-border"><!-- RCS:CATEGORY_ROWS --></tbody>

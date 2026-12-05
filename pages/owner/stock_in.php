@@ -26,7 +26,7 @@ echo <<<'PAGE'
       </div>
     </header>
 
-    <main class="p-8 max-w-4xl w-full flex flex-col gap-gutter-lg">
+    <main class="p-8 w-full flex flex-col gap-gutter-lg">
 
       <!-- Quick Switcher Tabs: Stock In / Stock Out / Adjust Stock -->
       <div class="flex flex-wrap items-center gap-2 bg-surface border border-border rounded-md p-2">

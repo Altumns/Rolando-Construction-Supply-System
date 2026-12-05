@@ -26,7 +26,7 @@ echo <<<'PAGE'
       </div>
     </header>
 
-    <main class="p-8 max-w-7xl w-full flex flex-col gap-gutter-lg">
+    <main class="p-8 w-full flex flex-col gap-gutter-lg">
 
       <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-md overflow-x-auto">
         <table class="w-full text-left border-collapse">
