@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Dashboard — Rolando Construction Supply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D5BB8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004395',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'primary-tint': '#EDF0FF',
+        'industrial-accent': '#EA580C',
+        'accent-container': '#FFEDE7',
+        'on-accent-container': '#7F2B00',
+        'background': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Owner Persistent Left Sidebar (Shared Shell) -->
+  <aside class="w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-border flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAna1tc1noyvJ-LdcE3fHFHe2pL4vEnVm_o8-Lo8pIacC5WiObZQk9cVHbJlc-2IStSiQe3-XsMDcHQ5Cukc_-OxM251SY4QcseN5V-NhEykBOci_WlBiY2TrTiz-JNOrNbl6tOXtMGgl0vBnWSRXxbVXxHBCxAmC6br5PGK1sIjO_356CwTgSCNvyGKzvnGwBIfA_jbYX3mv20TvB9nNTBZlXAmLFITbePmO93hGq37jGsujaUFlBAlw" alt="Rolando Construction Supply" class="w-10 h-10 object-contain rounded border border-border bg-surface p-0.5">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">ROLANDO</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Owner Portal</span>
+        </div>
+      </div>
+
+      <!-- Plain-Language Grouped Navigation -->
+      <nav aria-label="Owner Navigation" class="p-4 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">OVERVIEW</span>
+          <a href="/owner/dashboard" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Owner Dashboard</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">CATALOG</span>
+          <a href="/owner/products" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="/owner/categories" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="/owner/units" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">straighten</span>
+            <span data-design-text-token="label-lg">Units of Measure</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">INVENTORY &amp; STOCK</span>
+          <a href="/owner/inventory" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warehouse</span>
+            <span data-design-text-token="label-lg">Inventory Dashboard</span>
+          </a>
+          <a href="/owner/stock-in" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-lg">Stock In / Out</span>
+          </a>
+          <a href="/owner/low-stock" class="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-lg">Low Stock</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+          </a>
+          <a href="/owner/stock-counts" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Stock Counts</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">ORDERS &amp; SUPPLIERS</span>
+          <a href="/owner/orders" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Online Orders</span>
+          </a>
+          <a href="/owner/suppliers" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg">Suppliers &amp; POs</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">OPERATIONS</span>
+          <a href="/owner/deliveries" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Deliveries</span>
+          </a>
+          <a href="/owner/reports" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="/owner/users" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Staff &amp; Users</span>
+          </a>
+          <a href="/owner/settings" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Store Settings</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Owner Profile Footer -->
+    <div class="p-4 border-t border-border">
+      <a href="/owner/profile" class="flex items-center gap-3 p-2 rounded hover:bg-surface-subtle transition-colors duration-state-change">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0" data-design-text-token="label-lg">RM</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Rolando Mendoza</span>
+          <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Store Owner</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Owner Top Header (Shell Parity) -->
+    <header class="bg-surface border-b border-border px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Inventory Dashboard</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Check current stock levels, record deliveries, and start stock counts</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/shop" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-lg">View Customer Shop</span>
+        </a>
+        <a href="/owner/stock-in" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+          <span data-design-text-token="label-lg">Record Stock In</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="p-8 flex flex-col gap-gutter-lg max-w-7xl w-full">
+
+      <!-- Unified Inventory Summary Strip -->
+      <section aria-label="Inventory Summary" class="bg-surface border border-border rounded-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">TOTAL ITEMS TRACKED</span>
+          <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">248</p>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Across 6 supply categories</span>
+        </div>
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">IN HEALTHY STOCK</span>
+          <p class="font-headline text-headline-lg text-on-success-container tabular-nums" data-design-text-token="headline-lg">241</p>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Above reorder level</span>
+        </div>
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">LOW STOCK</span>
+          <p class="font-headline text-headline-lg text-on-accent-container tabular-nums" data-design-text-token="headline-lg">5</p>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Order from supplier soon</span>
+        </div>
+        <div class="p-5 flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">OUT OF STOCK</span>
+          <p class="font-headline text-headline-lg text-error tabular-nums" data-design-text-token="headline-lg">2</p>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Unavailable in shop</span>
+        </div>
+      </section>
+
+      <!-- Compact Stock Operations Bar -->
+      <section aria-label="Stock Operations" class="flex flex-wrap items-center justify-between gap-3 bg-surface border border-border rounded-md p-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="/owner/stock-in" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded bg-primary-tint hover:bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-md">Stock In (Delivery)</span>
+          </a>
+          <a href="/owner/stock-out" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded hover:bg-surface-subtle text-on-surface border border-border font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">outbox</span>
+            <span data-design-text-token="label-md">Stock Out (Damaged)</span>
+          </a>
+          <a href="/owner/adjust-stock" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded hover:bg-surface-subtle text-on-surface border border-border font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Adjust Stock</span>
+          </a>
+          <a href="/owner/stock-counts" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded hover:bg-surface-subtle text-on-surface border border-border font-label text-label-md transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-md">Stock Counts</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Live Inventory Table -->
+      <section class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Current Stock Levels</h2>
+          <a href="/owner/stock-movements" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">View Stock Movement History</a>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface border border-border rounded-md overflow-hidden">
+          <!-- Table Toolbar -->
+          <div class="p-4 border-b border-border flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3 flex-1">
+              <div class="relative flex items-center w-full max-w-sm">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" placeholder="Search item name or SKU..." class="min-h-[44px] w-full pl-10 pr-3 py-2 bg-background border border-border-strong rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              </div>
+              <select aria-label="Filter by category" class="min-h-[44px] px-3.5 py-2 bg-background border border-border-strong rounded text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option>All Categories</option>
+                <option>Hollow Blocks &amp; Masonry</option>
+                <option>Cement &amp; Aggregates</option>
+                <option>Power &amp; Hand Tools</option>
+                <option>Steel &amp; Rebar</option>
+              </select>
+            </div>
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Showing 6 of 248 items</span>
+          </div>
+
+          <!-- Table Content -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">SKU</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Product Name</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Category</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">On Hand</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md whitespace-nowrap">
+                    <span data-design-text-token="label-md">Status</span>
+                  </th>
+                  <th scope="col" class="px-4 py-3.5 text-on-surface font-label text-label-md text-right whitespace-nowrap">
+                    <span data-design-text-token="label-md">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">CHB-04</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">4&#34; Concrete Hollow Block</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Masonry</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">2,450 pcs</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/stock-in?item=CHB-04" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Restock</a>
+                      <a href="/owner/adjust-stock?item=CHB-04" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">CEM-40</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">Portland Cement (40kg)</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Cement</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-accent-container tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">14 bags</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Low Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/stock-in?item=CEM-40" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Restock</a>
+                      <a href="/owner/adjust-stock?item=CEM-40" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">DRL-18V</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">18V Hammer Drill Kit</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Power Tools</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-accent-container tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">6 sets</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Low Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/stock-in?item=DRL-18V" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Restock</a>
+                      <a href="/owner/adjust-stock?item=DRL-18V" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">REB-12</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">12mm Steel Rebar (6m)</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Steel &amp; Rebar</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">340 lengths</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/stock-in?item=REB-12" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Restock</a>
+                      <a href="/owner/adjust-stock?item=REB-12" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">WIR-16</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">GI Tie Wire #16 (Roll)</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Steel &amp; Rebar</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-error tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">0 rolls</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Out of Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/purchase-orders/create?item=WIR-16" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-error text-on-error font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Order Now</a>
+                      <a href="/owner/adjust-stock?item=WIR-16" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-primary-tint/50 transition-colors duration-state-change">
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="mono-md">PVC-2IN</span></td>
+                  <td class="px-4 py-4 font-title text-title-md text-on-surface whitespace-nowrap"><span data-design-text-token="title-md">2&#34; PVC Pipe (3m)</span></td>
+                  <td class="px-4 py-4 font-body text-body-md text-on-surface-muted whitespace-nowrap"><span data-design-text-token="body-md">Plumbing</span></td>
+                  <td class="px-4 py-4 font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap"><span data-design-text-token="mono-md">95 lengths</span></td>
+                  <td class="px-4 py-4">
+                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">In Stock</span>
+                  </td>
+                  <td class="px-4 py-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <a href="/owner/stock-in?item=PVC-2IN" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Restock</a>
+                      <a href="/owner/adjust-stock?item=PVC-2IN" class="inline-flex items-center min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap" data-design-text-token="label-md">Adjust</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

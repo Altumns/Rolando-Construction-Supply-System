@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order — Rolando Construction Supply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D5BB8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004395',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'primary-tint': '#EDF0FF',
+        'industrial-accent': '#EA580C',
+        'accent-container': '#FFEDE7',
+        'on-accent-container': '#7F2B00',
+        'background': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-primary text-on-primary border-b border-primary-hover">
+    <div class="max-w-7xl mx-auto px-6 py-2 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">call</span>
+        <span class="font-body text-label-md" data-design-text-token="label-md">Need help ordering? Call our counter: (02) 8452-9100</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span class="font-body text-label-md" data-design-text-token="label-md">Open Mon–Sat, 7:00 AM – 6:00 PM</span>
+        <a href="/login" class="font-label text-label-md underline hover:text-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-md">Staff &amp; Customer Sign In</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Customer Shop Header -->
+  <header class="bg-surface border-b border-border sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="/shop" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAna1tc1noyvJ-LdcE3fHFHe2pL4vEnVm_o8-Lo8pIacC5WiObZQk9cVHbJlc-2IStSiQe3-XsMDcHQ5Cukc_-OxM251SY4QcseN5V-NhEykBOci_WlBiY2TrTiz-JNOrNbl6tOXtMGgl0vBnWSRXxbVXxHBCxAmC6br5PGK1sIjO_356CwTgSCNvyGKzvnGwBIfA_jbYX3mv20TvB9nNTBZlXAmLFITbePmO93hGq37jGsujaUFlBAlw" alt="Rolando Construction Supply Logo" class="w-12 h-12 object-contain rounded border border-border bg-surface p-0.5">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-primary" data-design-text-token="title-lg">ROLANDO</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">CONSTRUCTION SUPPLY</span>
+        </div>
+      </a>
+
+      <form action="/shop/products" method="get" class="flex-1 max-w-xl flex items-center gap-2">
+        <label for="shop-search" class="sr-only">Search supplies</label>
+        <div class="relative flex-1 flex items-center">
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="shop-search" type="search" placeholder="Search hollow blocks, cement, hammer, pipes..." class="min-h-[44px] w-full pl-11 pr-4 py-2.5 bg-background border border-border-strong rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Search</span>
+        </button>
+      </form>
+
+      <div class="flex items-center gap-3">
+        <a href="/shop/orders" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-lg rounded transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-lg">My Orders</span>
+        </a>
+        <a href="/shop/cart" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-lg">Cart (3)</span>
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="Customer Shop Navigation" class="bg-surface-subtle border-t border-border">
+      <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center gap-2 py-2">
+        <a href="/shop" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded text-on-surface hover:bg-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="/shop/products" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded text-on-surface hover:bg-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg">All Products</span>
+        </a>
+        <a href="/shop/track" aria-current="page" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-lg">Track Order</span>
+        </a>
+        <a href="/shop/orders" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded text-on-surface hover:bg-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+          <span data-design-text-token="label-lg">Order History</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 flex flex-col gap-gutter-lg">
+
+    <!-- Order Lookup Box -->
+    <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-4">
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Track Your Order</h1>
+      <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Enter your order number (for example #ORD-4091) to see live delivery progress.</p>
+      <form action="/shop/track" method="get" class="flex flex-wrap items-center gap-3 max-w-lg">
+        <label for="order-lookup" class="sr-only">Order Number</label>
+        <input id="order-lookup" type="text" value="ORD-4091" class="min-h-[44px] flex-1 px-4 py-2.5 bg-background border border-border-strong rounded font-mono text-mono-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        <button type="submit" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg">Check Status</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Live 4-Step Delivery Progress -->
+    <section class="bg-surface border border-border rounded-md p-6 flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
+        <div>
+          <span class="font-mono text-mono-md text-primary" data-design-text-token="mono-md">ORDER #ORD-4091</span>
+          <h2 class="font-headline text-headline-md text-on-surface mt-1" data-design-text-token="headline-md">Your delivery truck is on the way</h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+          Out for Delivery
+        </span>
+      </div>
+
+      <!-- 4 Clear Steps -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="p-4 rounded-md bg-primary-tint border border-primary-container flex flex-col gap-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">1</span>
+          <p class="font-headline text-title-md text-on-primary-container" data-design-text-token="title-md">Order Received</p>
+          <p class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">10:15 AM • Confirmed</p>
+        </div>
+        <div class="p-4 rounded-md bg-primary-tint border border-primary-container flex flex-col gap-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">2</span>
+          <p class="font-headline text-title-md text-on-primary-container" data-design-text-token="title-md">Packed at Yard</p>
+          <p class="font-body text-label-md text-on-primary-container" data-design-text-token="label-md">11:30 AM • Loaded</p>
+        </div>
+        <div class="p-4 rounded-md bg-primary text-on-primary flex flex-col gap-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface text-primary font-label text-label-lg" data-design-text-token="label-lg">3</span>
+          <p class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Out for Delivery</p>
+          <p class="font-body text-label-md text-primary-container" data-design-text-token="label-md">Driver: Danilo Reyes</p>
+        </div>
+        <div class="p-4 rounded-md bg-surface-subtle border border-border flex flex-col gap-2">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-border-strong text-on-surface font-label text-label-lg" data-design-text-token="label-lg">4</span>
+          <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Delivered</p>
+          <p class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Est. 2:30 PM – 3:30 PM</p>
+        </div>
+      </div>
+
+      <!-- Driver & Delivery Details -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        <div class="p-4 rounded-md bg-background border border-border flex items-start gap-3">
+          <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">person</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Driver: Danilo Reyes (Truck #2)</p>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Need to update gate instructions? Call (02) 8452-9100.</p>
+          </div>
+        </div>
+        <div class="p-4 rounded-md bg-background border border-border flex items-start gap-3">
+          <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">location_on</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Delivering to: Elena Cruz</p>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">24 Mabini St., Brgy. San Roque • Cash on Delivery (₱6,480.00)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Customer Shop Footer -->
+  <footer class="bg-surface border-t border-border mt-auto">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAna1tc1noyvJ-LdcE3fHFHe2pL4vEnVm_o8-Lo8pIacC5WiObZQk9cVHbJlc-2IStSiQe3-XsMDcHQ5Cukc_-OxM251SY4QcseN5V-NhEykBOci_WlBiY2TrTiz-JNOrNbl6tOXtMGgl0vBnWSRXxbVXxHBCxAmC6br5PGK1sIjO_356CwTgSCNvyGKzvnGwBIfA_jbYX3mv20TvB9nNTBZlXAmLFITbePmO93hGq37jGsujaUFlBAlw" alt="Rolando Construction Supply" class="w-10 h-10 object-contain rounded border border-border">
+        <div>
+          <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Rolando Construction Supply</p>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">418 National Highway • Open Mon–Sat 7:00 AM – 6:00 PM</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/shop/products" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">All Products</a>
+        <a href="/shop/track" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Track Order</a>
+        <a href="/shop/orders" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Order History</a>
+        <a href="/login" class="font-label text-label-md text-on-surface-muted hover:text-primary" data-design-text-token="label-md">Staff Portal</a>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

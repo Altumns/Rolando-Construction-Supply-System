@@ -1,0 +1,39 @@
+# Local credentials and environment overrides
+/config/database.local.php
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# PHP and JavaScript dependencies
+/vendor/
+/node_modules/
+
+# Playwright output and local browser profiles
+/test-results/
+/playwright-report/
+/blob-report/
+/outputs/chrome-profile/
+/playwright/.cache/
+
+# Generated visual-review captures (Stage 3/4 report screenshots are retained)
+/outputs/screenshots/
+/outputs/tailwind-export.png
+/tools/tailwind-export.html
+
+# Logs, temporary files, and local caches
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+/.impeccable/hook.cache.json
+/coverage/
+
+# Operating systems and editor workspace state
+.DS_Store
+Thumbs.db
+desktop.ini
+/.idea/

@@ -1,0 +1,51 @@
+/* Shared component defaults for the component markers in the reference screens. */
+[data-component-type="button"] {
+  cursor: pointer;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 120ms;
+  transition-timing-function: ease-out;
+}
+
+[data-component-type="card"] {
+  color: var(--rcs-text);
+  background-color: var(--rcs-surface);
+  border-color: var(--rcs-border);
+  border-style: solid;
+  border-width: 1px;
+}
+
+[data-component-type="input-field"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+[data-component-type="table"] {
+  color: var(--rcs-text);
+  background-color: var(--rcs-surface);
+  border: 1px solid var(--rcs-border);
+}
+
+[data-component-type="alert"],
+.rcs-alert {
+  padding: 12px 16px;
+  color: var(--rcs-text);
+  background-color: var(--rcs-surface-subtle);
+  border: 1px solid var(--rcs-border);
+  border-radius: 8px;
+}
+
+.rcs-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.rcs-pagination { display: flex; align-items: center; gap: 8px; }
+.rcs-pagination a, .rcs-pagination button { min-width: 40px; min-height: 40px; }
+[role="dialog"] { color: var(--rcs-text); background-color: var(--rcs-surface); border: 1px solid var(--rcs-border); border-radius: 12px; }

@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Register — Rolando Construction Supply</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D5BB8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#004395',
+        'primary-container': '#D8E2FF',
+        'on-primary-container': '#001A42',
+        'primary-tint': '#EDF0FF',
+        'industrial-accent': '#EA580C',
+        'accent-container': '#FFEDE7',
+        'on-accent-container': '#7F2B00',
+        'background': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Assistant Persistent Left Sidebar (Shared Shell) -->
+  <aside class="w-64 shrink-0 bg-surface border-r border-border min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="p-5 border-b border-border flex items-center gap-3">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAna1tc1noyvJ-LdcE3fHFHe2pL4vEnVm_o8-Lo8pIacC5WiObZQk9cVHbJlc-2IStSiQe3-XsMDcHQ5Cukc_-OxM251SY4QcseN5V-NhEykBOci_WlBiY2TrTiz-JNOrNbl6tOXtMGgl0vBnWSRXxbVXxHBCxAmC6br5PGK1sIjO_356CwTgSCNvyGKzvnGwBIfA_jbYX3mv20TvB9nNTBZlXAmLFITbePmO93hGq37jGsujaUFlBAlw" alt="Rolando Construction Supply" class="w-10 h-10 object-contain rounded border border-border bg-surface p-0.5">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">ROLANDO</span>
+          <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Assistant Portal</span>
+        </div>
+      </div>
+
+      <nav aria-label="Assistant Navigation" class="p-4 flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">COUNTER</span>
+          <a href="/assistant/dashboard" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Assistant Dashboard</span>
+          </a>
+          <a href="/assistant/pos" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-lg">POS Register</span>
+          </a>
+          <a href="/assistant/orders" class="flex items-center justify-between min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Online Orders</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4</span>
+          </a>
+          <a href="/assistant/customers" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">STOCK &amp; YARD</span>
+          <a href="/assistant/inventory" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warehouse</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="/assistant/stock-in" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_box</span>
+            <span data-design-text-token="label-lg">Stock In / Out</span>
+          </a>
+          <a href="/assistant/stock-counts" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Stock Counts</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="px-3 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">PURCHASING</span>
+          <a href="/assistant/suppliers" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg">Suppliers</span>
+          </a>
+          <a href="/assistant/purchase-orders" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Purchase Orders</span>
+          </a>
+          <a href="/assistant/reports" class="flex items-center gap-3 min-h-[44px] px-3 py-2.5 rounded text-on-surface hover:bg-primary-tint hover:text-primary font-label text-label-lg transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Shift Reports</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-border">
+      <a href="/assistant/profile" class="flex items-center gap-3 p-2 rounded hover:bg-surface-subtle transition-colors duration-state-change">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg shrink-0" data-design-text-token="label-lg">LC</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Lorna Castillo</span>
+          <span class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Counter Assistant</span>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Assistant Top Header -->
+    <header class="bg-surface border-b border-border px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Point of Sale (POS Register)</h1>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Tap items on the left to add them to the customer&#39;s counter bill</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/assistant/orders" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 bg-surface hover:bg-primary-tint text-primary border border-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-lg">Online Orders (4)</span>
+        </a>
+        <a href="/assistant/dashboard" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Shift Summary</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Split POS Layout -->
+    <main class="p-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Search + Product Picker -->
+      <section aria-label="Select Products" class="lg:col-span-7 flex flex-col gap-4">
+        <div class="bg-surface border border-border rounded-md p-4 flex flex-col gap-3">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-muted absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search item name or scan SKU..." class="min-h-[44px] w-full pl-11 pr-4 py-2.5 bg-background border border-border-strong rounded text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">All Items</button>
+            <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded bg-surface-subtle hover:bg-primary-tint text-on-surface font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Masonry</button>
+            <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded bg-surface-subtle hover:bg-primary-tint text-on-surface font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Cement</button>
+            <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded bg-surface-subtle hover:bg-primary-tint text-on-surface font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Tools</button>
+            <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded bg-surface-subtle hover:bg-primary-tint text-on-surface font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Steel</button>
+          </div>
+        </div>
+
+        <!-- Big Clickable Product Tiles -->
+        <div class="grid grid-cols-1 gap-3">
+          <button type="button" class="bg-surface border border-border hover:border-primary hover:bg-primary-tint rounded-md p-4 flex items-center gap-4 text-left transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCPamkxcDLYxT3C1JD02EN0u7wdajz1EAlfX2r7MwgOBtoH8ACBueX7mWMIT7ez1sl9xr7StQ9T6T5mhS9pkoTHC1O_8B5tVRxgzK9v9OEzdutFdb3_W6DZdeYZamiHdKVlFC1GAN8-JOvZpceEH9AMVU8sSPHbtIbMG5-uyuF7mkOU0wjpZn3gltScgQUZM7DwtD9wA8qZfnU-1C9Qbxeb1DQrAzTA8OxhDNnxdtDBPxgGkt9I6S66wh4n" alt="4 inch Concrete Hollow Block" class="w-16 h-16 object-cover rounded border border-border shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">4&#34; Concrete Hollow Block</p>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₱18.50 / pc</p>
+              <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">2,450 in stock</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-headline text-title-lg shrink-0" data-design-text-token="title-lg">+</span>
+          </button>
+
+          <button type="button" class="bg-surface border border-border hover:border-primary hover:bg-primary-tint rounded-md p-4 flex items-center gap-4 text-left transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzLRvq8YWfrADYK6T7pE6LcyhALNROJH6jHzAYRq-ZZOwJAH0AaxXw549SqxQFOmIMopx2LmQyvbASOvrcp7VRckg6QyPJUWc5LAu-PdDsk2DAeiSny0h08Kw_rnoWeOvEvBLwiIQBVLT_ObGAMCw7P-EMeEKS51dMM92vXpbw8r7T1XVWVZ0u32cmNa8smUmhXFsoUa6Q5HaZeBx1NhA1jTd6Lw_v5Wg01S8toXSWhyVDU3FFvAw" alt="Portland Cement 40kg" class="w-16 h-16 object-cover rounded border border-border shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Portland Cement (40kg)</p>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₱245.00 / bag</p>
+              <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">14 in stock</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-headline text-title-lg shrink-0" data-design-text-token="title-lg">+</span>
+          </button>
+
+          <button type="button" class="bg-surface border border-border hover:border-primary hover:bg-primary-tint rounded-md p-4 flex items-center gap-4 text-left transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfKQcOH1Qz1W4B8M1A5bm1GsDDQyv0pHctw3b6lJ0PtsTbrKl5Zow1uYfhUauLC0Oru4DiedItNpmBEZdwfl0ol1Xb71pg7kNgTIUrRXfFI1-FHvnuG19utZrD0I0TDnadhoM27vo5pT0PrcpCCFh0jGkxuHXwzc_FFSBNWIzA-26P_1lmcdniZZaJ8doxaebZVJLmy5mMDNGHiKS6nv3vR6BElUdso1EtksTa62QYAu1Qd4p_kK3bXA" alt="12mm Steel Rebar" class="w-16 h-16 object-cover rounded border border-border shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">12mm Steel Rebar (6m)</p>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₱265.00 / len</p>
+              <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">340 in stock</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-headline text-title-lg shrink-0" data-design-text-token="title-lg">+</span>
+          </button>
+
+          <button type="button" class="bg-surface border border-border hover:border-primary hover:bg-primary-tint rounded-md p-4 flex items-center gap-4 text-left transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlyNikjTLKBCktmA85tMIWtQ9d_koVmgjQ27NjmQFYmGTeUdM2YMfViQf0f4u8dNfg45z8LQK_JQ3tIotghEUv6RsXVhUpemI_K8bORIrwttvIdsuBcBapQzS8NarqTGz1pW62c_3uOaQWiI9yoabVTwhk30CY6MVykY3-haV-AXNB1ezuejMUe4Bs1mOCgFhmQxv-C-myvm5cf5trP14WTHgM75OPdzgskRBa6P_XsHIyiDkw6rYu9Q" alt="16oz Claw Hammer" class="w-16 h-16 object-cover rounded border border-border shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">16oz Claw Hammer</p>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₱320.00 / pc</p>
+              <p class="font-body text-label-sm text-on-surface-muted" data-design-text-token="label-sm">48 in stock</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary text-on-primary font-headline text-title-lg shrink-0" data-design-text-token="title-lg">+</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Current Counter Bill -->
+      <aside aria-label="Current Counter Bill" class="lg:col-span-5 bg-surface border border-border rounded-md p-5 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-border">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <h2 class="font-headline text-headline-md text-on-surface whitespace-nowrap" data-design-text-token="headline-md">Current Bill</h2>
+            <span class="font-mono text-mono-md text-on-surface-muted whitespace-nowrap" data-design-text-token="mono-md">#POS-0089</span>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 bg-surface hover:bg-surface-subtle text-on-surface border border-border-strong font-label text-label-md rounded whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span data-design-text-token="label-md">Clear Bill</span>
+          </button>
+        </div>
+
+        <!-- Customer Selector -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Customer</span>
+          <select class="min-h-[44px] w-full px-3.5 py-2 bg-background border border-border-strong rounded text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+            <option selected>Walk-in Customer</option>
+            <option>Mateo Santos</option>
+            <option>Bayanihan Builders</option>
+          </select>
+        </label>
+
+        <!-- Bill Line Items -->
+        <div class="divide-y divide-border border-y border-border">
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">Portland Cement</p>
+              <p class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">₱245.00 x 10 bags</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" aria-label="Remove 1 bag" class="w-9 h-9 rounded border border-border-strong hover:bg-surface-subtle font-headline text-title-md">-</button>
+              <button type="button" aria-label="Add 1 bag" class="w-9 h-9 rounded border border-border-strong hover:bg-surface-subtle font-headline text-title-md">+</button>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums w-24 text-right" data-design-text-token="mono-md">₱2,450.00</span>
+            </div>
+          </div>
+
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <p class="font-title text-title-md text-on-surface whitespace-nowrap" data-design-text-token="title-md">16oz Claw Hammer</p>
+              <p class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">₱320.00 x 1 pc</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" aria-label="Remove 1 hammer" class="w-9 h-9 rounded border border-border-strong hover:bg-surface-subtle font-headline text-title-md">-</button>
+              <button type="button" aria-label="Add 1 hammer" class="w-9 h-9 rounded border border-border-strong hover:bg-surface-subtle font-headline text-title-md">+</button>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums w-24 text-right" data-design-text-token="mono-md">₱320.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Totals & Cash Tendered -->
+        <div class="flex flex-col gap-3">
+          <div class="flex items-baseline justify-between gap-2">
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Total Due</span>
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">₱2,770.00</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cash Received</span>
+              <input type="number" value="3000" class="min-h-[44px] w-full px-3 py-2 bg-background border border-border-strong rounded font-mono text-mono-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none tabular-nums">
+            </label>
+            <div class="p-2.5 rounded bg-primary-tint border border-primary-container flex flex-col justify-center">
+              <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Change to Give</span>
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">₱230.00</span>
+            </div>
+          </div>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg rounded transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+          <span data-design-text-token="label-lg">Complete Sale &amp; Print Receipt</span>
+        </button>
+      </aside>
+
+    </main>
+  </div>
+
+
+
+</body></html>

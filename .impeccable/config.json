@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-05T09:02:03.088Z",
+        "reason": "Intentional font pairing: Lato (body/ui) + Schibsted Grotesk (headlines) + Source Code Pro (mono) - deliberate design system choice, not AI default"
+      }
+    ]
+  }
+}

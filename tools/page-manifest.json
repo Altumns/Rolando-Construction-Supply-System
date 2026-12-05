@@ -1,0 +1,128 @@
+[
+    {
+        "slug": "assistant_customers",
+        "page": "pages/staff/customers.php",
+        "title": "Customers — Rolando Construction Supply",
+        "source": "UI/assistant_customers/code.html"
+    },
+    {
+        "slug": "assistant_dashboard",
+        "page": "pages/staff/dashboard.php",
+        "title": "Assistant Dashboard — Rolando Construction Supply",
+        "source": "UI/assistant_dashboard/code.html"
+    },
+    {
+        "slug": "assistant_online_orders",
+        "page": "pages/staff/online_orders.php",
+        "title": "Online Orders — Rolando Construction Supply",
+        "source": "UI/assistant_online_orders/code.html"
+    },
+    {
+        "slug": "assistant_pos_register",
+        "page": "pages/staff/pos_register.php",
+        "title": "POS Register — Rolando Construction Supply",
+        "source": "UI/assistant_pos_register/code.html"
+    },
+    {
+        "slug": "checkout_shop_checkout",
+        "page": "pages/shop/checkout.php",
+        "title": "Checkout — Rolando Construction Supply",
+        "source": "UI/checkout_shop_checkout/code.html"
+    },
+    {
+        "slug": "forgot_password_forgot_password",
+        "page": "pages/auth/forgot_password.php",
+        "title": "Forgot Password — Rolando Construction Supply",
+        "source": "UI/forgot_password_forgot_password/code.html"
+    },
+    {
+        "slug": "login_login",
+        "page": "pages/auth/login.php",
+        "title": "Sign In — Rolando Construction Supply",
+        "source": "UI/login_login/code.html"
+    },
+    {
+        "slug": "order_history_shop_orders",
+        "page": "pages/shop/orders.php",
+        "title": "Order History — Rolando Construction Supply",
+        "source": "UI/order_history_shop_orders/code.html"
+    },
+    {
+        "slug": "order_tracking_shop_track",
+        "page": "pages/shop/order_tracking.php",
+        "title": "Track Order — Rolando Construction Supply",
+        "source": "UI/order_tracking_shop_track/code.html"
+    },
+    {
+        "slug": "owner_adjust_stock",
+        "page": "pages/owner/adjust_stock.php",
+        "title": "Adjust Stock — Rolando Construction Supply",
+        "source": "UI/owner_adjust_stock/code.html"
+    },
+    {
+        "slug": "owner_dashboard",
+        "page": "pages/owner/dashboard.php",
+        "title": "Owner Dashboard — Rolando Construction Supply",
+        "source": "UI/owner_dashboard/code.html"
+    },
+    {
+        "slug": "owner_inventory_dashboard",
+        "page": "pages/owner/inventory.php",
+        "title": "Inventory Dashboard — Rolando Construction Supply",
+        "source": "UI/owner_inventory_dashboard/code.html"
+    },
+    {
+        "slug": "owner_low_stock",
+        "page": "pages/owner/low_stock.php",
+        "title": "Low Stock — Rolando Construction Supply",
+        "source": "UI/owner_low_stock/code.html"
+    },
+    {
+        "slug": "owner_stock_counts",
+        "page": "pages/owner/stock_counts.php",
+        "title": "Stock Counts — Rolando Construction Supply",
+        "source": "UI/owner_stock_counts/code.html"
+    },
+    {
+        "slug": "owner_stock_in",
+        "page": "pages/owner/stock_in.php",
+        "title": "Stock In — Rolando Construction Supply",
+        "source": "UI/owner_stock_in/code.html"
+    },
+    {
+        "slug": "owner_stock_out",
+        "page": "pages/owner/stock_out.php",
+        "title": "Stock Out — Rolando Construction Supply",
+        "source": "UI/owner_stock_out/code.html"
+    },
+    {
+        "slug": "product_catalog_shop_products",
+        "page": "pages/shop/products.php",
+        "title": "All Products — Rolando Construction Supply",
+        "source": "UI/product_catalog_shop_products/code.html"
+    },
+    {
+        "slug": "product_details_shop_product",
+        "page": "pages/shop/product_details.php",
+        "title": "4\" Concrete Hollow Block — Rolando Construction Supply",
+        "source": "UI/product_details_shop_product/code.html"
+    },
+    {
+        "slug": "reset_password_reset_password",
+        "page": "pages/auth/reset_password.php",
+        "title": "Reset Password — Rolando Construction Supply",
+        "source": "UI/reset_password_reset_password/code.html"
+    },
+    {
+        "slug": "shop_homepage_shop",
+        "page": "pages/shop/homepage.php",
+        "title": "Rolando Construction Supply — Shop Homepage",
+        "source": "UI/shop_homepage_shop/code.html"
+    },
+    {
+        "slug": "shopping_cart_shop_cart",
+        "page": "pages/shop/cart.php",
+        "title": "Shopping Cart — Rolando Construction Supply",
+        "source": "UI/shopping_cart_shop_cart/code.html"
+    }
+]

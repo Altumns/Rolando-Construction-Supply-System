@@ -1,0 +1,22 @@
+{
+  "name": "rcs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PHP and MySQL inventory and point-of-sale system for Rolando Construction Supply, with Owner/Staff authentication and a customer-facing shop preview.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:browser": "playwright test tests/browser_verification.spec.js",
+    "test:smoke": "playwright test tests/simple.spec.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
